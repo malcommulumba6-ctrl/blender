@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Keygrip camera studio</title>
+<meta name="claude:search" content="Keygrip is an AI-style video studio for giving still pictures cinematic camera moves. Pick or upload a start frame, stack moves such as dolly, orbit, vertigo and crash zoom, add a film look and weather, sequence shots and render video. Dark oxblood interface with a live move gallery, studio and clip library. Similar tools: image-to-video generator, camera motion presets, 2.5D parallax animator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="#explore"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 23h26M3 28h26M7 21v9M16 21v9M25 21v9" stroke="currentColor" stroke-width="2"/><path d="M8 7h11v10H8zM19 10l7-4v12l-7-4z" fill="#ff6542"/></svg>Keygrip</a>
+<nav><a href="#explore">Moves</a><a href="#studio">Studio</a><a href="#library">Library <span id="count"></span></a></nav></header>
+
+<main id="v-explore">
+<section class="hero"><canvas id="heroCanvas" aria-label="A lighthouse scene with a moving camera"></canvas><div><h1>Give any picture a camera crew</h1><p>Choose a frame, stack up to three moves, and render a shot. It all runs in your browser.</p><p><a class="btn hot" href="#studio">Open the studio</a> <label class="btn" for="upHero">Upload a picture</label><input class="vh" type="file" accept="image/*" id="upHero"></p></div></section>
+<section class="pad"><div class="row between"><h2>Camera moves</h2><div class="chips" id="kinds" role="group" aria-label="Filter moves"></div></div><div class="gallery" id="gallery"></div></section>
+</main>
+
+<main id="v-studio" hidden>
+<aside>
+<fieldset><legend>Start frame</legend><div class="frames" id="frames"></div><input class="vh" type="file" accept="image/*" id="up"></fieldset>
+<fieldset><legend>Describe the shot</legend><textarea id="prompt" rows="3" maxlength="1500" placeholder="Slow dolly in, handheld, golden film look, rain"></textarea><div class="row"><button class="btn" id="read">Set controls from text</button><button class="btn" id="ai" hidden>Generate with AI</button></div><p class="hint" id="aiHint">Camera, look and weather words set the controls below.</p></fieldset>
+<fieldset><legend>Moves <span id="mcount"></span></legend><div class="moves" id="moves"></div>
+<label for="power">Strength <output id="powerO"></output></label><input type="range" id="power" min=".1" max="1.5" step=".05">
+<label for="ease">Pacing</label><select id="ease"></select></fieldset>
+<fieldset><legend>Look</legend><div class="chips" id="looks"></div><label for="fx">Weather and light</label><select id="fx"></select>
+<label for="soft">Background blur <output id="softO"></output></label><input type="range" id="soft" min="0" max="1.5" step=".05">
+<label for="relief">Depth <output id="reliefO"></output></label><input type="range" id="relief" min="0" max="1.5" step=".05">
+<label for="subr" class="own">Subject size <output id="subrO"></output></label><input class="own" type="range" id="subr" min=".05" max=".5" step=".01">
+<label class="check"><input type="checkbox" id="bars"> Cinema bars on 16:9</label></fieldset>
+</aside>
+<section class="desk">
+<div class="bar row between"><div class="chips" id="ratios" role="group" aria-label="Frame shape"></div><div class="row"><button class="btn" id="undo">Undo</button><button class="btn" id="redo">Redo</button></div></div>
+<div class="stage" id="stage"><canvas id="view" aria-label="Shot preview. Click to mark the subject."></canvas><i id="pin"></i></div>
+<div class="row play"><button class="btn hot" id="play">Pause</button><input type="range" id="scrub" min="0" max="1" step=".001" aria-label="Position in shot"><output id="clock"></output></div>
+<div class="row"><button class="btn" id="setSub" aria-pressed="false">Mark subject</button><button class="btn" id="depthB" aria-pressed="false">Show depth</button><label class="inline" for="dur">Seconds <input type="number" id="dur" min="1" max="15" step=".5"></label></div>
+<h3>Sequence <span id="total"></span></h3><div class="strip" id="strip"></div>
+<div class="row out"><label class="inline" for="res">Quality <select id="res"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select></label><button class="btn hot" id="rshot">Render this shot</button><button class="btn" id="rfilm">Render whole sequence</button></div>
+<div id="job" hidden><progress id="jobP" max="1" value="0"></progress><div class="row between"><span id="jobT" role="status"></span><button class="btn" id="cancel">Cancel</button></div></div>
+</section></main>
+
+<main id="v-library" class="pad" hidden><h2>Your clips</h2><p class="hint">Clips are kept in this browser only. Download the ones you want to keep.</p><div class="clips" id="clips"></div></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script></body></html>
