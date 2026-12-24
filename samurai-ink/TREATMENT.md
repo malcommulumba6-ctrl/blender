@@ -9,47 +9,46 @@ An original legend. The hero is fictional and is not based on a real person.
 3. **One character, stroke by stroke.** Each stroke opens a duel. Elegant, but an English-speaking viewer has nobody to follow.
 
 ## Logline and arc
-A samurai who has beaten everyone in China climbs to the last man left, an old monk with a broom, and becomes the greatest by the one cut he does not make.
-Setup: unbeatable. Turn: a petal lands on his blade. Ending: he lays the sword down.
+A samurai crosses the sea to find someone who can beat him. The last undefeated master turns out to be an old man with a broom, and what beats the samurai is a petal on his own blade.
+Want: a worthy opponent. Turn: he stops rather than cut the petal. Ending: he is remembered for the one duel he did not finish.
 
 ## Benchmark
 - *Feelings of Mountains and Water* (1988). Learn: figures in a few strokes, mist as space, patience. Leave: characters, compositions, music.
 - Samurai cinema's stand-off grammar. Learn: long stillness, an instant of action, aftermath. Leave: any specific film's shots or characters.
 
-## Shots
+## Shots (43.5 s; times live in `story.js`)
 | # | Time | Framing | Camera | Picture | Why |
 |---|---|---|---|---|---|
-| 1 | 0-3.5 | Full black | Locked | A fully inked page is cut open by one diagonal stroke of white paper | Hook: the first thing seen is his cut |
-| 2 | 3.5-8.5 | Full, low angle | Slow push | The samurai stands among swords planted in the ground | Who he is, as a silhouette |
-| 3 | 8.5-14 | Medium wide | Fast lateral track | He runs through shadow opponents; each falls to one stroke | Speed and skill |
-| 4 | 14-20 | Extreme wide | Upward tilt | A tiny figure climbs a towering mountain through mist | Height and solitude; uses the vertical frame |
-| 5 | 20-25 | Wide two-shot | Locked | Summit, plum tree, an old monk sweeping | The surprise: no warrior here |
-| 6 | 25-28.5 | Close | Slow push | Hand on the hilt; one red petal falls | Held breath |
-| 7 | 28.5-34 | Close insert | Snap, then dead still | The blade stops; the petal rests on its edge | The turn, and the signature shot |
-| 8 | 34-40 | Wide, then close | Slow push down | He kneels, sword laid on the ground, petal on it; title and seal | Ends on one small mark |
+| 1 | 0-5.7 | Extreme close-up | Slow push | A black page is slashed open; his eyes open and follow a falling petal; the cut widens until the page is paper | Hook: a question in the first line, and the petal is planted |
+| 2 | 5.7-9.5 | Full | Slow push | He stands among the swords of the beaten; his hand goes to the hilt | Who he is |
+| 3 | 9.5-14.3 | Medium wide | Fast tracking, shake on each hit | Running, three shadow swordsmen, one stroke each, a faint crowd behind | Skill, on a musical beat |
+| 4 | 14.3-19.1 | Close to extreme wide | Pull out and up | He climbs; the whole mountain is revealed | Scale and solitude |
+| 5 | 19.1-23.6 | Wide two-shot | Almost locked | An old man sweeps and never looks up; the petal leaves its branch | Surprise |
+| 6 | 23.6-26.4 | Close | Push | Thumb clicks the guard, the petal passes, he draws | Held breath |
+| 7 | 26.4-36 | Close | Slow push | The blade stops at the throat with the petal on it; the old man opens his eye, smiles, speaks; the blade withdraws | Signature shot and turn |
+| 8 | 36-43.5 | Wide | Very slow push | The sword is laid down, the petal settles on it, he bows; title and seal | Ends on small marks |
 
 ## Narration
-1. (1.6) They say the greatest samurai in China came from across the sea.
-2. (8.7) A hundred swords rose against him. A hundred swords fell.
-3. (14.6) So he climbed, to the last man left to fight.
-4. (21.0) An old monk, with a broom.
-5. (30.0) One petal settled on the steel. He would not cut it.
-6. (35.0) That day, he became the greatest.
+1. (0.5) The greatest samurai in China lost his last duel to a petal.
+2. (6.1) He crossed the sea to find someone who could beat him.
+3. (9.8) A hundred swordsmen tried. None made him swing twice.
+4. (14.95) So he climbed, to the last master no one had beaten.
+5. (19.9) An old man, sweeping. He never looked up.
+6. (27.8) The blade stopped at his throat. A petal had landed on it.
+7. (32.4) The old man smiled. "Good. Anyone can swing." (second voice)
+8. (36.6) He won a hundred duels. They remember the one he didn't finish.
 
-## Cue map
-0-3.5 free time, silence then the cut | 3.5-8.5 60 bpm, low guqin | 8.5-14 120 bpm, frame drum, cuts on beats | 14-20 60 bpm, xiao over open strings | 20-25 free harmonics | 25-28.5 thinning to nothing | 28.5 blade, then **total silence** to 30 | 30-40 theme returns; last note is the seal at 38.
-
-## Sound design
+## Sound (all in `mix.py`)
 | Section | Ambience | Foley | Music |
 |---|---|---|---|
-| 1 | none | tearing brush air | none, then one low string |
-| 2 | wind | cloth, a sword settling | guqin |
-| 3 | wind, fast | footsteps, dry brush cuts, ink splatter | drum and guqin |
-| 4 | high wind | distant steps | xiao |
-| 5 | quiet air | broom on stone | harmonics |
-| 6 | fading | hilt click | none |
-| 7 | none | draw, stop, one tiny ring | silence |
-| 8 | soft air | sword on stone, seal thump | guqin theme |
+| 1 | none | paper torn by a brush stroke, faint air under the petal | low guqin, three harmonics for the petal |
+| 2 | wind | cloth | guqin and one xiao note |
+| 3 | fast wind | footsteps, strokes, ink splatter | drum pulse; every cut lands on the beat, 0.95 s apart |
+| 4 | high wind | distant steps | xiao melody over open strings |
+| 5 | quiet air | broom, steps | single harmonics |
+| 6 | fades to nothing | guard click, steel leaving the sheath | one low string, then none |
+| 7 | **silence** 27.0-27.75 | the stop, a short ring | none until his eye opens |
+| 8 | soft air | sword laid down, cloth, broom, seal | guqin theme; the last note is the seal |
 
 ## Type and colour
 Subtitles: Cormorant Garamond italic, ink colour, vermilion square, in empty paper and inside the phone-app safe area.

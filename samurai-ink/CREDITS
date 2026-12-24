@@ -1,0 +1,8 @@
+The Greatest Samurai in China: third-party material
+
+Voice: Kokoro v1.0 text-to-speech, voices am_michael (narrator) and bm_lewis (old man), via kokoro-onnx. Model licence: Apache 2.0. https://huggingface.co/hexgrad/Kokoro-82M
+Fonts: Cormorant Garamond and Cormorant SC, SIL Open Font License 1.1 (fonts/OFL-Cormorant.txt). https://github.com/google/fonts
+Brush engine, paper compositor and landscape code (engine/): Lemo-Opuscar, MIT (engine/LICENSE-MIT.txt). https://github.com/lemomo-ai/lemo-opuscar
+
+Score, sound effects and ambience are original and synthesised in mix.py; no recordings or samples are used.
+The story and characters are fictional.

@@ -4,14 +4,14 @@ import { lerp } from '/core/lib.js';
 export const VERM = [176, 46, 34];
 
 // A pen in local units: S = stroke, M = mass, B = blot. flip = -1 faces left.
-export function pen(L, x, y, s, flip = 1, rot = 0, seed = 1) {
+export function pen(L, x, y, s, flip = 1, rot = 0, seed = 1, am = 1) {
   const co = Math.cos(rot), si = Math.sin(rot); let n = 0;
   const T = p => { const a = p[0] * co - p[1] * si, b = p[0] * si + p[1] * co; return [x + a * s * flip, y + b * s, p[2] ?? 1]; };
   return {
     T, s,
-    S: (pts, o = {}) => draw(L, mk(pts.map(T), { ...o, w: (o.w ?? 2) * s, darkDir: o.darkDir && [o.darkDir[0] * flip, o.darkDir[1]], seed: seed * 1000 + (++n) * 17 }), 1, o.am ?? 1),
-    M: (pts, a, jit = .25, dry = false) => mass(dry ? L.dry : L.wet, pts.map(T), a, jit * s, seed * 9 + (++n)),
-    B: (px, py, r, a, sq = 1, rt = 0, dry = false) => { const q = T([px, py]); blot(dry ? L.dry : L.wet, q[0], q[1], r * s, a, rt * flip, sq, seed + (++n)); },
+    S: (pts, o = {}) => draw(L, mk(pts.map(T), { gapLen: (o.w ?? 2) * s * 14, ...o, w: (o.w ?? 2) * s, darkDir: o.darkDir && [o.darkDir[0] * flip, o.darkDir[1]], seed: seed * 1000 + (++n) * 17 }), o.p ?? 1, (o.am ?? 1) * am),
+    M: (pts, a, jit = .25, dry = false) => mass(dry ? L.dry : L.wet, pts.map(T), a * am, jit * s, seed * 9 + (++n)),
+    B: (px, py, r, a, sq = 1, rt = 0, dry = false) => { const q = T([px, py]); blot(dry ? L.dry : L.wet, q[0], q[1], r * s, a * am, rt * flip, sq, seed + (++n)); },
   };
 }
 const mid = (a, b, t = .5) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
@@ -30,6 +30,18 @@ export const SAM = {
   slash: { H: [0, -42], C: [11, -66], Hd: [18, -75], F: [[2, -42], [22, -30], [28, 0]], K: [[-2, -42], [-20, -22], [-38, -3]], aF: [[12, -64], [25, -64], [36, -58]], aB: [[9, -65], [22, -58], [33, -56]], wind: 2.2, sheath: [6, -44, 2.7], blade: [37, -57, .02, 47] },
   walk: { H: [0, -50], C: [3, -78], Hd: [6, -88], F: [[2, -50], [9, -27], [12, 0]], K: [[-2, -50], [-7, -26], [-14, -1]], aF: [[3, -76], [8, -64], [10, -52]], aB: null, wind: 1.4, sheath: [8, -53, 2.75] },
 };
+
+export function mixPose(a, b, t) {
+  if (typeof a === 'number' && typeof b === 'number') return lerp(a, b, t);
+  if (Array.isArray(a) && Array.isArray(b)) return a.map((x, i) => mixPose(x, b[i], t));
+  if (a && b && typeof a === 'object') { const o = {}; for (const k in b) o[k] = k in a ? mixPose(a[k], b[k], t) : b[k]; return o; }
+  return t < .5 ? a : b;
+}
+// one leg of a walk or run at phase p: hip, knee, foot
+export function leg(p, hip, stride, lift) {
+  const a = p * Math.PI * 2, ft = [Math.cos(a) * stride + 1, -Math.max(0, -Math.sin(a)) * lift], up = Math.max(0, -Math.sin(a));
+  return [hip, [lerp(hip[0], ft[0], .5) + 3 + up * stride * .35, lerp(hip[1], ft[1], .5) - up * lift * .25], ft];
+}
 
 export function samurai(F, P) {
   const { S, M, B } = F, [hx, hy] = P.H, [cx, cy] = P.C, [dx, dy] = P.Hd, w = P.wind;
