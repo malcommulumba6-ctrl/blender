@@ -32,33 +32,36 @@ taiko=lambda t,pk=-7,st=-3,**k:(P('perc','687926',t,0,1.5,pk=pk,mark=.055,st=st,
 heart=lambda t,pk=-15:P('perc','877805',t,0,1.75,pk=pk,mark=.32,hi=400,fo=.3)
 def cutfx(h,pk=0):   # one sword stroke: air, edge, body, weight
     P('fx','481951',h-.02,8.4,9.6,pk=-10+pk,mark=.56,fo=.3); P('fx','877976',h-.03,0,.9,pk=-15+pk,mark=.12,st=-3); P('fx','591155',h,0,1.9,pk=-11+pk,mark=.22,lo=250,fo=.9,hi=9000)
-    P('fx','826215',h+.01,0,2.6,pk=-8+pk,mark=.08,hi=900,fo=1.4); taiko(h,-5+pk,-5)
+    P('fx','826215',h+.01,0,2.6,pk=-11+pk,mark=.08,lo=55,hi=1400,fo=1.4); taiko(h,-5+pk,-5)
 def broom(t,pk=-20,pan=-.15): j=int(rng.integers(3)); P('fx','118975',t,[.0,.86,1.70][j],[.62,1.45,2.35][j],pk=pk+rng.uniform(-1.5,1.5),mark=.2,lo=350,hi=9500,fi=.1,fo=.22,pan=pan)
 steps=lambda i,t0,t1,a,rms,**k:P('fx',i,t0,a,a+t1-t0,rms=rms,fi=.08,fo=.15,**k)
 
 # ---------- opening: dread ----------
 P('air','240713',.30,0,2.4,pk=-15,mark=2.38,fo=.02); taiko(.30,-6,-6); bed('452999',.1,s0('sea')+.3,2,-31,'air',st=-3,hi=700,fi=1.2)
 for t in (1.25,2.55,3.85): heart(t,-17)
-bed('165526',s0('moon')-.2,s0('blade')+.2,6,-36,lo=150); P('amb','406818',s0('graves')+.15,30.8,33.9,pk=-24,fo=.8,pan=.35); taiko(s0('moon'),-13,-6); taiko(s0('graves'),-12,-6)
-P('fx','481959',s0('blade')+.05,2.4,5.6,pk=-27,mark=.28,lo=900,fo=2.2); P('air','711790',C['petal']+.12,.35,5.5,pk=-17,mark=.23,st=.3,fo=3)
+bed('165526',s0('moon')-.2,s0('blade')+.2,6,-36,lo=150); P('amb','406818',s0('graves')+.75,30.8,33.4,pk=-25,fo=.8,pan=.35); taiko(s0('moon'),-13,-6); taiko(s0('graves')-.02,-17,-6)
+P('music','472707',s0('moon')+.05,2.68,2.68+s0('graves')-s0('moon')+.3,rms=-30,fo=.5); P('music','472707',s0('blade')+.9,6.0,8.1,rms=-31,fo=.6)
+P('fx','481959',s0('blade')+.05,2.4,5.6,pk=-27,mark=.28,lo=900,fo=2.2); P('air','711790',C['petal']+.62,.35,5.5,pk=-17,mark=.23,st=.3,fo=3)
 # ---------- China: sea, gate, duels ----------
 taiko(s0('sea'),-9,-6); bed('447375',s0('sea')-.15,s0('gate')+.4,3,-29,hi=2600); P('fx','31574',s0('sea')+.35,8.4,11.4,pk=-19,lo=120,fo=.8,pan=-.2); P('amb','165526',s0('sea'),12,15,pk=-20,fo=.8)
 P('music','472707',s0('sea')+.02,0,s0('spear')-s0('sea')+.35,rms=-25,fo=.35); bed('797666',s0('gate')-.1,s0('spear')+.1,20,-37); steps('577313',s0('gate')+.2,s0('spear')-.05,18.6,-35,lo=120)
 P('perc','459561',s0('spear'),12.70,12.70+C['cut2']-s0('spear')+.05,rms=-24,fi=.03,fo=.05,hi=5000)
 for h,k in ((C['cut1'],0),(C['cut2'],1.5)): cutfx(h,k); P('fx','504626' if k else '614064',h+.42,0,1.3,pk=-14+k,mark=.44 if k else .04,st=-2,fo=.4)
 P('fx','446735',s0('spear')+.1,.2,1.0,pk=-14); P('fx','708027',s0('giant')+.12,1.9,2.9,pk=-20,mark=.52,fo=.3)
+P('music','472707',s0('spear')+.02,17.3,17.3+s0('giant')-s0('spear')+1.2,rms=-26,fo=.4)
 # ---------- alone, the rumour, the climb ----------
+P('music','472707',s0('empty')+.35,48.0,51.2,rms=-29,fo=.8)
 bed('447375',s0('empty')-.1,s0('peak')+.5,12,-34,hi=1800); P('air','499726',s0('empty')+.1,.75,.75+s0('peak')-s0('empty')+.9,pk=-19,st=-2.4,fo=.9); P('fx','406818',s0('empty')+.9,33.2,34.4,pk=-29,fo=.4,pan=-.5)
 P('air','257721',s0('peak')+.1,35.85,42,pk=-19,mark=.15,st=2.9,fo=3.5); bed('165526',s0('peak')-.1,s0('stairs')+.3,2,-37,lo=200); P('music','588270',s0('peak')+1.0,1.9,1.9+s0('stairs')-s0('peak')-.8,rms=-27,st=-2,fi=.1,fo=.5)
 taiko(s0('stairs'),-10,-6); bed('165526',s0('stairs')-.1,s0('snow')+.3,8,-31); bed('447375',s0('snow')-.25,s0('court')+.25,20,-24,hi=5000,fi=.3,fo=.35); bed('165526',s0('snow')-.1,s0('court')+.2,13,-28,fo=.3)
 steps('553122',s0('stairs')+.15,s0('court')-.1,24.4,-27,lo=100); P('fx','850705',s0('snow')+.2,2.2,3.9,pk=-21); P('music','472707',s0('stairs')+.02,14.0,14+s0('court')-s0('stairs')+.2,rms=-25,fo=.3)
 # ---------- the courtyard ----------
-P('air','518704',s0('court')+.05,9.98,15.5,pk=-17,mark=.08,st=-1.3,fo=3); bed('404688',s0('court')-.1,C['swing']-.3,6,-41,lo=300)
+P('air','518704',s0('court')+.05,9.98,15.5,pk=-17,mark=.08,st=-1.3,fo=3); P('music','472707',s0('court')+.4,64.0,67.2,rms=-29,fo=.8); bed('404688',s0('court')-.1,C['swing']-.3,6,-41,lo=300)
 w=2*np.pi/3.3; k=0; t=s0('monk')+.25
 while t<C['swing']-.55:
-    if not (s0('draws')-.1<t<s0('sweeps')-.1): broom(t,-9 if t<s0('draws') else -6)
+    if not (s0('draws')-.1<t<s0('sweeps')-.1): broom(t,-13 if t<s0('draws') else -12)
     t+=w/2; k+=1
-P('fx','593484',C['draw']+.12,.75,3.4,rms=-21,mark=.57,fo=1.2,hi=11000); P('fx','708027',C['draw']+.12,1.95,4.2,rms=-25,mark=.47,fo=1.2,hi=11000); P('fx','320521',C['draw']+.42,0,2.2,pk=-17,mark=.1,fo=1.4); taiko(s0('draws'),-12,-6)
+P('fx','593484',C['draw']+.52,.75,3.4,rms=-21,mark=.57,fo=1.2,hi=11000); P('fx','708027',C['draw']+.52,1.95,4.2,rms=-25,mark=.47,fo=1.2,hi=11000); P('fx','320521',C['draw']+.82,0,2.2,pk=-17,mark=.1,fo=1.4); taiko(s0('draws'),-12,-6)
 for t in (s0('draws')+.75,s0('sweeps')+.1,s0('sweeps')+.85): heart(t,-14)
 P('air','877966',C['swing']-.05,0,2.25,pk=-13,mark=2.2,fo=.03); cutfx(C['swing'],2.5)
 P('fx','481959',C['stop']+.02,2.55,4.0,pk=-15,mark=.13,lo=600,fo=.55)
@@ -83,13 +86,22 @@ for l in T['lines']:
     y=resample_poly(y,SR,sr) if sr!=SR else y; y=flt(y,75,'high'); y=y+.22*flt(y,[110,240],'band',1)+.28*flt(y,3200,'high',1)      # body and presence
     e=np.sqrt(uniform_filter1d(y**2,int(.02*SR))+1e-12); r=np.sqrt((y[e>e.max()*.12]**2).mean()); y*=.135/r; e*=.135/r; g_=np.where(e>.11,(.11+(e-.11)/2.6)/np.maximum(e,1e-9),1.); y*=uniform_filter1d(g_,int(.012*SR))
     if l['id']=='n': y=flt(y,6500,'low',1)
-    k=int(l['t']*SR); vo[k:k+len(y)]+=y[:,None]*np.array([[.98,1.0]]) if l['id']!='n' else y[:,None]*np.array([[.86,1.06]]); mask[int(l['s']*SR):int(l['e']*SR)]=1
+    if l['id'] in 'abi':      # lift the words the story turns on
+        for w in l['words']:
+            if w[0].strip('.,…').lower() in('graves','petal','draws'): u=np.arange(len(y))/SR+l['t']; y=y*(1+.55*np.clip(np.minimum((u-w[1]+.08)/.06,(w[2]+.08-u)/.06),0,1))
+    k=int(l['t']*SR); vo[k:k+len(y)]+=.92*y[:,None]*np.array([[.98,1.0]]) if l['id']!='n' else y[:,None]*np.array([[.86,1.06]]); mask[int(l['s']*SR):int(l['e']*SR)]=1
 def room(x,sec,wet,hi=5200,seed=1):
     n=int(sec*SR); r=np.random.default_rng(seed); e=np.exp(-np.arange(n)/SR*6.9/sec); ir=flt(r.standard_normal((n,2)),hi,'low')*e[:,None]; ir=flt(ir,180,'high'); ir/=np.sqrt((ir**2).sum(0)); ir=np.pad(ir,((int(.02*SR),0),(0,0))); return x+wet*np.stack([fftconvolve(x[:,c],ir[:,c])[:len(x)] for c in(0,1)],1)
 bus['vo']=room(vo,1.1,.085); bus['music']=room(bus['music'],2.6,.22); bus['air']=room(bus['air'],3,.25); bus['fx']=room(bus['fx'],1.3,.12); bus['perc']=room(bus['perc'],1.6,.12)
 d=uniform_filter1d(mask,int(.36*SR)); d=np.clip(d*1.8,0,1)[:,None]
-G=dict(music=(2.0,.50),perc=(1.35,.72),air=(1.25,.62),amb=(1.15,.68),fx=(1.2,.72))
+G=dict(music=(2.05,.45),perc=(2.0,.74),air=(1.75,.58),amb=(1.35,.70),fx=(1.35,.74))
+bus['perc']=flt(bus['perc'],48,'high')*.7+flt(bus['perc'],160,'high')*.55      # drums speak with their skin, not with sub bass
 st={k:bus[k]*g*(1-d*(1-q)) for k,(g,q) in G.items()}; st['vo']=bus['vo']*1.0
+for l in T['lines']:
+    for w in l['words']:
+        if w[0].strip('.,…').lower() in('graves','petal','draws'):
+            u=np.arange(len(st['vo']))/SR; q=1-.72*np.clip(np.minimum((u-w[1]+.14)/.1,(w[2]+.10-u)/.12),0,1)
+            for k in G: st[k]*=q[:,None]
 a,b=C['stop']+.62,Ln['j']['s']-.06; f=lambda s:int(s*SR)     # the silence: digital zero between the ring dying and the next word
 for k in st: x=st[k]; n=f(.35); x[f(a)-n:f(a)]*=np.linspace(1,0,n)[:,None]**1.5; x[f(a):f(b)]=0; n=f(.05); x[f(b):f(b)+n]*=np.linspace(0,1,n)[:,None]
 m=sum(st.values())[:N]; n=f(.12); m[-n:]*=np.linspace(1,0,n)[:,None]

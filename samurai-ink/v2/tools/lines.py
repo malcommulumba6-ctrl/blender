@@ -2,7 +2,7 @@
 D="An old Chinese storyteller telling a legend by a fire at night. Low, weathered, intimate voice with a natural Chinese accent. Unhurried, grave, full of suspense."
 L=[
 ("a","You are looking at a samurai who has never lost. A hundred duels. A hundred graves.",D),
-("b","But a petal... is about to beat him.",D+" Quiet and mysterious, a pause after the word petal."),
+("b","But a flower petal... is about to beat him.",D+" Quiet and mysterious, a pause after the word petal."),
 ("c","He sails to China, to find one man who can make him swing twice.",D),
 ("d","A spear master. Nine feet of steel. One cut. A giant. One cut.",D+" Clipped, hard, short sentences."),
 ("e","Soon, nobody will fight him.",D+" Lonely."),

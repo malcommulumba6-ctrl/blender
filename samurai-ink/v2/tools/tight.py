@@ -1,7 +1,7 @@
 # cut dead air inside each picked take (yt-edit rule: trim from the middle, keep a breath on both sides), then speed up slightly
 import json,numpy as np,soundfile as sf,librosa,sys
 from scipy.ndimage import uniform_filter1d
-P=dict(a=1,b=2,c=1,d=1,e=1,f=1,g=1,h=2,i=2,j=1,k=1,l=1,m=1,n=2,o=1); KEEP=dict(b=.46,h=.50,n=.36,l=.30); SP=dict(n=1.07,k=1.06,j=1.13)
+P=dict(a=1,b=3,c=1,d=1,e=1,f=1,g=1,h=2,i=2,j=1,k=1,l=1,m=1,n=2,o=1); KEEP=dict(b=.46,h=.50,n=.36,l=.30); SP=dict(n=1.07,k=1.06,j=1.13)
 A=json.load(open('asr.json')); tot=0
 for i,n in P.items():
     y,sr=sf.read(f'vo/{i}_{n}.wav'); e=20*np.log10(np.sqrt(uniform_filter1d(y**2,int(.03*sr)))+1e-6); on=e>e.max()-36; k=KEEP.get(i,.24); W=A[f'{i}_{n}']['words']

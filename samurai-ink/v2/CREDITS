@@ -1,0 +1,45 @@
+The Samurai and the Petal: materials and licences
+
+Pictures: painted with Stable Diffusion XL 1.0 (CreativeML Open RAIL++-M licence), SDXL-Lightning 8-step LoRA (Open RAIL++-M) and IP-Adapter (Apache 2.0), guided by a reference image supplied by the film's owner. AI-generated; prompts are in tools/. Depth maps: Depth Anything V2 Small (Apache 2.0).
+Voice: Qwen3-TTS 1.7B CustomVoice, speaker "Uncle_Fu" (Apache 2.0). AI-generated.
+Fonts: Cormorant Garamond and Cormorant SC (SIL Open Font License 1.1, fonts/OFL-Cormorant.txt).
+Brush engine (engine/ink.js) and render tools: Lemo-Opuscar (MIT, engine/LICENSE-MIT.txt).
+The story and characters are fictional.
+
+Sound: every recording and all music are public domain (CC0), from Freesound. No credit is required.
+- "Straw Broom Sweeping Gentle.wav" by esperri, https://freesound.org/s/118975/ (CC0)
+- "Wind singing in the mountain, some night cricket in background" by felix.blume, https://freesound.org/s/165526/ (CC0)
+- "Reverse Mapex Ride (Harmonic) " (author named on the page), https://freesound.org/s/240713/ (CC0)
+- "TempleOahu.WAV.  " by Mista%20Bumpy, https://freesound.org/s/257721/ (CC0)
+- "ship_creak.mp3" (author named on the page), https://freesound.org/s/31574/ (CC0)
+- "Unsheathed blade" by deleted_user_2906614, https://freesound.org/s/320521/ (CC0)
+- "Forêt de Bambou // Bamboo forest" by indieground, https://freesound.org/s/404688/ (CC0)
+- "crows.wav" by barkenov, https://freesound.org/s/406818/ (CC0)
+- "Exhaling very close and intense" by florianreichelt, https://freesound.org/s/434830/ (CC0)
+- "0043-Rose_Tela.wav" by salo_c_r_711, https://freesound.org/s/446735/ (CC0)
+- "Wind singing in an old tube on the top of the mountain" by felix.blume, https://freesound.org/s/447375/ (CC0)
+- "Postapocalyptic Drone" by Breviceps, https://freesound.org/s/452999/ (CC0)
+- "Taiko Drum Sequence for Looping (The Sacrifice)" by Infinita08, https://freesound.org/s/459561/ (CC0)
+- "guzheng solo" (author named on the page), https://freesound.org/s/472707/ (CC0)
+- "R26-28-Sword Whooshes.wav" by craigsmith, https://freesound.org/s/481951/ (CC0)
+- "R27-03-Large Sword Rings.wav" by craigsmith, https://freesound.org/s/481959/ (CC0)
+- "taiko.wav" by Anuj_Shrestha1, https://freesound.org/s/486140/ (CC0)
+- "shakuhachi blow" (author named on the page), https://freesound.org/s/499726/ (CC0)
+- "BODY FALL - V HVY - DIRT" by leonelmail, https://freesound.org/s/504626/ (CC0)
+- "TIBETAN BOWL - 2" by SamuelGremaud, https://freesound.org/s/518704/ (CC0)
+- "Walking in crunchy snow.wav" by MPTSound, https://freesound.org/s/553122/ (CC0)
+- "Running, on path through forest, dirt ground, leaves, footsteps, NOTL, 2011.flac" by TRP, https://freesound.org/s/577313/ (CC0)
+- "Shakuhachi for SBR.wav" by synthtodd, https://freesound.org/s/588270/ (CC0)
+- "Sword Contact (with swipe)" by ultraaxvii, https://freesound.org/s/591155/ (CC0)
+- "Katana unsheathing.wav" by Scottrex05, https://freesound.org/s/593484/ (CC0)
+- "Bodyfall" by magnuswaker, https://freesound.org/s/614064/ (CC0)
+- "JH Big Tom 3 (C 1.5 sec).wav" by Johnnie_Holiday, https://freesound.org/s/687926/ (CC0)
+- "Singing Bowl-deep.wav" by zambolino, https://freesound.org/s/699447/ (CC0)
+- "Unsheathing a Katana Sword Blade SFX" by Soup_UnderScore, https://freesound.org/s/708027/ (CC0)
+- "Japanese singing bowl" by imbecilinplus, https://freesound.org/s/711790/ (CC0)
+- "Mountain cabin wind" by HenKonen, https://freesound.org/s/797666/ (CC0)
+- "ELECTRIC LONG BOOMY PUNCH" by ROHHSADOTCOM, https://freesound.org/s/826215/ (CC0)
+- "Soft Fabric Rustle" by IENBA, https://freesound.org/s/850705/ (CC0)
+- "Slow Heartbeat - Deep Steady Pulse" by gionui, https://freesound.org/s/877805/ (CC0)
+- "Reverse Swell 2.5s" by Qvantor, https://freesound.org/s/877966/ (CC0)
+- "Swish Swipe Short" by Qvantor, https://freesound.org/s/877976/ (CC0)

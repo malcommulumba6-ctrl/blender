@@ -26,7 +26,8 @@ export const G = {
       c.globalAlpha = (o.a ?? .9) * (.35 + .6 * z); c.fillStyle = 'rgb(247,242,231)'; c.beginPath(); c.ellipse(x, y, r * (1 + (o.st ?? 0)), r, -.5, 0, 7); c.fill(); } c.globalAlpha = 1; },
   stroke(pts, w, p, a, seed, dry = .7, prof = 'nail') { if (a > 0 && p > 0) draw({ dry: c }, mk(pts, { w, tone: .95, dry, prof, seed, nb: 52, gapLen: w * 9 }), p, a); },
   splat(x, y, dx, dy, n, seed, r, p, a) { const R = mulberry(seed); for (let i = 0; i < n; i++) { const u = Math.pow(R(), .6), k = (R() - .5) * .7; blot(c, x + (dx - dy * k) * u * p, y + (dy + dx * k) * u * p + 160 * p * p * u, r * (.12 + Math.pow(R(), 3) * 1.6), .93 * a, Math.atan2(dy, dx), .3 + R() * .5, seed + i); } },
-  title(a) { c.save(); c.globalAlpha = a; c.fillStyle = '#14110f'; c.textAlign = 'center'; c.font = '600 82px CormorantSC'; c.letterSpacing = '6px'; c.fillText('The Samurai', W / 2, 430); c.font = 'italic 700 58px Cormorant'; c.letterSpacing = '2px'; c.fillText('and the petal', W / 2, 505); c.restore(); },
+  title(a) { if (a <= 0) return; c.save(); c.textAlign = 'center'; c.lineJoin = 'round'; const T = (f, sp, s, y) => { c.font = f; c.letterSpacing = sp; c.globalAlpha = a; c.shadowColor = 'rgba(12,9,8,.9)'; c.shadowBlur = 30; c.lineWidth = 12; c.strokeStyle = 'rgba(16,13,12,.88)'; c.strokeText(s, 700, y); c.shadowBlur = 0; c.fillStyle = 'rgb(247,238,220)'; c.fillText(s, 700, y); };
+    T('600 78px CormorantSC', '3px', 'The Samurai', 1236); T('italic 700 60px Cormorant', '1px', 'and the petal', 1310); c.restore(); },
 };
 function caption(t) {
   const k = TL.caps.find(k => t >= k.t0 && t < k.t1); if (!k) return;
