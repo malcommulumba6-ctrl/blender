@@ -46,7 +46,7 @@ taiko(s0('sea'),-9,-6); bed('447375',s0('sea')-.15,s0('gate')+.4,3,-29,hi=2600);
 P('music','472707',s0('sea')+.02,0,s0('spear')-s0('sea')+.35,rms=-25,fo=.35); bed('797666',s0('gate')-.1,s0('spear')+.1,20,-37); steps('577313',s0('gate')+.2,s0('spear')-.05,18.6,-35,lo=120)
 P('perc','459561',s0('spear'),12.70,12.70+C['cut2']-s0('spear')+.05,rms=-24,fi=.03,fo=.05,hi=5000)
 for h,k in ((C['cut1'],0),(C['cut2'],1.5)): cutfx(h,k); P('fx','504626' if k else '614064',h+.42,0,1.3,pk=-14+k,mark=.44 if k else .04,st=-2,fo=.4)
-P('fx','446735',s0('spear')+.1,.2,1.0,pk=-22); P('fx','708027',s0('giant')+.12,1.9,2.9,pk=-20,mark=.52,fo=.3)
+P('fx','446735',s0('spear')+.1,.2,1.0,pk=-14); P('fx','708027',s0('giant')+.12,1.9,2.9,pk=-20,mark=.52,fo=.3)
 # ---------- alone, the rumour, the climb ----------
 bed('447375',s0('empty')-.1,s0('peak')+.5,12,-34,hi=1800); P('air','499726',s0('empty')+.1,.75,.75+s0('peak')-s0('empty')+.9,pk=-19,st=-2.4,fo=.9); P('fx','406818',s0('empty')+.9,33.2,34.4,pk=-29,fo=.4,pan=-.5)
 P('air','257721',s0('peak')+.1,35.85,42,pk=-19,mark=.15,st=2.9,fo=3.5); bed('165526',s0('peak')-.1,s0('stairs')+.3,2,-37,lo=200); P('music','588270',s0('peak')+1.0,1.9,1.9+s0('stairs')-s0('peak')-.8,rms=-27,st=-2,fi=.1,fo=.5)
@@ -56,9 +56,9 @@ steps('553122',s0('stairs')+.15,s0('court')-.1,24.4,-27,lo=100); P('fx','850705'
 P('air','518704',s0('court')+.05,9.98,15.5,pk=-17,mark=.08,st=-1.3,fo=3); bed('404688',s0('court')-.1,C['swing']-.3,6,-41,lo=300)
 w=2*np.pi/3.3; k=0; t=s0('monk')+.25
 while t<C['swing']-.55:
-    if not (s0('draws')-.1<t<s0('sweeps')-.1): broom(t,-19 if t<s0('draws') else -16)
+    if not (s0('draws')-.1<t<s0('sweeps')-.1): broom(t,-9 if t<s0('draws') else -6)
     t+=w/2; k+=1
-P('fx','593484',C['draw']+.12,.75,3.4,pk=-10,mark=.57,fo=1.2); P('fx','708027',C['draw']+.12,1.95,4.2,pk=-13,mark=.47,fo=1.2); taiko(s0('draws'),-12,-6)
+P('fx','593484',C['draw']+.12,.75,3.4,rms=-21,mark=.57,fo=1.2,hi=11000); P('fx','708027',C['draw']+.12,1.95,4.2,rms=-25,mark=.47,fo=1.2,hi=11000); P('fx','320521',C['draw']+.42,0,2.2,pk=-17,mark=.1,fo=1.4); taiko(s0('draws'),-12,-6)
 for t in (s0('draws')+.75,s0('sweeps')+.1,s0('sweeps')+.85): heart(t,-14)
 P('air','877966',C['swing']-.05,0,2.25,pk=-13,mark=2.2,fo=.03); cutfx(C['swing'],2.5)
 P('fx','481959',C['stop']+.02,2.55,4.0,pk=-15,mark=.13,lo=600,fo=.55)
@@ -70,7 +70,7 @@ while q<s0('smile')-.35: heart(q,-17+1.0*(q-s0('face'))/2); q+=g; g=max(.62,g*.9
 bed('452999',s0('face')-.2,s0('smile')+.4,2,-34,'air',st=-3,hi=600,fi=.8); P('fx','434830',s0('hand')+.1,.55,2.0,pk=-25,mark=.4,lo=200,fo=.4)
 tail=85.0-1.2; P('music','472707',DUR+.35,tail-(DUR+.35-s0('smile')),tail+1.1,rms=-26,mark=DUR+.35-s0('smile'),fi=.9,fo=1.4)
 bed('404688',s0('smile')-.2,DUR+.3,40,-38,lo=250,fo=1.5); P('amb','667575' if os.path.exists(f'{V}/sfx/667575.ogg') else '404688',s0('tree'),12,15,pk=-26,fo=1); P('air','518704',s0('tree')+.1,9.98,16,pk=-19,mark=.08,st=-1.3,fo=3.5)
-for t in (s0('kneel')+.35,s0('kneel')+2.2,s0('sword')+1.0): broom(t,-27,.4)
+for t in (s0('kneel')+.35,s0('kneel')+2.2,s0('sword')+1.0): broom(t,-17,.4)
 P('fx','446735',s0('kneel')+.15,.2,1.5,pk=-23); P('fx','553122',s0('kneel')+.45,24.95,25.5,pk=-23,mark=.17,fo=.2)
 P('air','699447',s0('sword')+1.75,31.7,40,pk=-15,mark=.06,st=.8,fo=4)
 

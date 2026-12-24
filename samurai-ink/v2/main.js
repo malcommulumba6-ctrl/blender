@@ -8,9 +8,10 @@ for (const f of ['700 60px Cormorant', 'italic 700 60px Cormorant', '600 60px Co
 const load = async u => { const i = new Image(); i.src = u; await i.decode(); return i; }, T = {};
 for (const id of new Set(TL.shots.map(s => s.img))) T[id] = { img: P.tex(await load(`img/${id}.jpg`)), depth: P.tex(await load(`depth/${id}.png`)) };
 
+const STEEL = await load('img/steel.png');
 // ---------- overlay tools (screen space) ----------
 export const G = {
-  c, W, H, VERM, clamp, lerp, seg, ss, eo, vnoise, mulberry,
+  steel: STEEL, c, W, H, VERM, clamp, lerp, seg, ss, eo, vnoise, mulberry,
   petal(x, y, r, rot, a = 1, fold = 1, col = VERM) {
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(1, fold); c.globalAlpha = a; c.fillStyle = col;
     const p = new Path2D(); p.moveTo(-r * .98, r * .04); p.bezierCurveTo(-r * .62, -r * .62, r * .30, -r * .98, r * .86, -r * .50); p.bezierCurveTo(r * .97, -r * .34, r * .90, -r * .16, r * .80, -r * .05); p.bezierCurveTo(r * .96, r * .06, r * 1.0, r * .26, r * .84, r * .44); p.bezierCurveTo(r * .28, r * .92, -r * .60, r * .62, -r * .98, r * .04); c.fill(p);

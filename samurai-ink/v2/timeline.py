@@ -4,7 +4,7 @@ V=sys.argv[1]; sys.path.insert(0,V); from lines import L
 A=json.load(open(f'{V}/asr.json')); PICK=json.loads(os.environ.get('PICK','{}'))
 import statistics as st
 score=lambda k:A[k]['ratio']*10+st.mean([w[3] for w in A[k]['words']] or [0])
-GAP=dict(a=.22,b=.42,c=.26,d=.42,e=.34,f=.26,g=.28,h=.42,i=1.75,j=.26,k=.62,l=.36,m=.24,n=.62,o=0)
+GAP=dict(a=.22,b=.42,c=.26,d=.42,e=.34,f=.26,g=.28,h=.42,i=2.25,j=.26,k=.62,l=.36,m=.24,n=.62,o=0)
 SP=dict()                                   # the monk speaks a touch slower
 t=.35; lines=[]; W=[]; clean=lambda s:re.sub(r'[^a-z]','',s.lower())
 for i,txt,_ in L:
