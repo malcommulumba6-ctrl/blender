@@ -19,8 +19,8 @@ float fbm(vec2 p){ float a=0.,w=.5; for(int i=0;i<5;i++){ a+=w*vn(p); p=p*2.03+1
 float fiber(vec2 p,float g){ float c=cos(g),s=sin(g); vec2 q=vec2(c*p.x+s*p.y,-s*p.x+c*p.y); return smoothstep(.78,.95,vn(vec2(q.x*.018,q.y*.9))); }
 vec3 paper(vec2 p){ float cl=fbm(p*.0028)-.5, c2=fbm(p*.011+3.)-.5, fb=fiber(p,.35)+fiber(p+91.,2.1)*.8+fiber(p*1.7+13.,1.2)*.6, g=vn(p*.9)-.5;
   vec3 c=paperCol*(1.+cl*.06+c2*.03+g*.04); c+=vec3(.018,.016,.012)*fb; c-=vec3(.012,.014,.018)*smoothstep(.65,.9,vn(p*.05+7.)); return c; }
-vec3 inkCol(float D){ return mix(vec3(.50,.535,.575), vec3(.058,.053,.052), smoothstep(0.,.88,D)); }
-vec4 samp(sampler2D I, sampler2D Z, vec2 uv, vec4 cam, vec3 par, vec4 wp[6], vec4 wd[6], vec4 lk){
+vec3 inkCol(float D){ return mix(vec3(.56,.545,.54), vec3(.052,.046,.044), smoothstep(0.,.88,D)); }
+float GL; vec4 samp(sampler2D I, sampler2D Z, vec2 uv, vec4 cam, vec3 par, vec4 wp[6], vec4 wd[6], vec4 lk){
   vec2 q = uv-.5; float cr=cos(cam.w), sr=sin(cam.w), as=res.y/res.x; q.y*=as; q=vec2(cr*q.x-sr*q.y, sr*q.x+cr*q.y); q.y/=as;
   vec2 b = q/cam.x + cam.yz, p=b; float d=.5;
   for(int i=0;i<7;i++){ d=texture(Z,clamp(p,.002,.998)).r; float k=d-.45; p = b + par.xy*k + (b-vec2(.5))*(-par.z)*k; }
@@ -29,8 +29,9 @@ vec4 samp(sampler2D I, sampler2D Z, vec2 uv, vec4 cam, vec3 par, vec4 wp[6], vec
   p += w;
   vec2 pc=clamp(p,.001,.999); float D;
   float bl = lk.y*smoothstep(.55,.0,d);
-  if(bl>.0001){ float a=0.; for(int i=0;i<9;i++){ float g=float(i)*2.4; a+=dot(texture(I,clamp(pc+vec2(cos(g),sin(g)/as)*bl*sqrt(float(i)/9.),.001,.999)).rgb,vec3(.333)); } D=1.-a/9.; }
-  else { vec2 px=1./vec2(textureSize(I,0)); float c0=dot(texture(I,pc).rgb,vec3(.333)), n=(dot(texture(I,pc+vec2(px.x,0)).rgb+texture(I,pc-vec2(px.x,0)).rgb+texture(I,pc+vec2(0,px.y)).rgb+texture(I,pc-vec2(0,px.y)).rgb,vec3(.333)))/4.; D=1.-(c0+(c0-n)*.9); }
+  if(bl>.0001){ float a=0.; for(int i=0;i<9;i++){ float g=float(i)*2.4; a+=dot(texture(I,clamp(pc+vec2(cos(g),sin(g)/as)*bl*sqrt(float(i)/9.),.001,.999)).rrr,vec3(.333)); } D=1.-a/9.; }
+  else { vec2 px=1./vec2(textureSize(I,0)); float c0=dot(texture(I,pc).rrr,vec3(.333)), n=(dot(texture(I,pc+vec2(px.x,0)).rgb+texture(I,pc-vec2(px.x,0)).rgb+texture(I,pc+vec2(0,px.y)).rgb+texture(I,pc-vec2(0,px.y)).rrr,vec3(.333)))/4.; D=1.-(c0+(c0-n)*.9); }
+  vec2 gp=1./vec2(textureSize(I,0)); float g0=texture(I,pc).g, gb=0.; for(int i=0;i<10;i++){ float a=float(i)*2.4; gb+=texture(I,clamp(pc+vec2(cos(a),sin(a)/as)*.055*sqrt((float(i)+.5)/10.),.001,.999)).g; } GL=g0+gb*.045*lk.w;
   D = clamp((D-.03)*lk.z,0.,1.);
   return vec4(D,d,p);
 }
@@ -40,7 +41,8 @@ vec3 shade(vec4 s, vec4 lk, float seed){
   float m=fbm(vec2(wp.x*.0022-t*.055,wp.y*.0042+t*.012)+seed), m2=fbm(vec2(wp.x*.005+t*.09,wp.y*.009)+seed*2.);
   float mist=lk.x*smoothstep(.34,.74,m*.7+m2*.3)*(1.-smoothstep(.25,.85,d));
   D*=1.-clamp(mist,0.,.92);
-  vec3 pa=paper(wp); return pa*mix(vec3(1.),inkCol(D),clamp(D*1.04,0.,1.)); }
+  vec3 pa=paper(wp); vec3 c=pa*mix(vec3(1.),inkCol(D),clamp(D*1.04,0.,1.));
+  float g=clamp(GL*(.93+.07*sin(t*7.3+sin(t*3.1)*2.)),0.,1.), L=1.-D; vec3 gold=mix(vec3(.40,.17,.045),mix(vec3(.93,.60,.24),vec3(1.,.90,.68),smoothstep(.55,.98,L)),smoothstep(.05,.62,L)); return mix(c,gold*(.96+.08*vn(wp*.55)),g*.92); }
 void main(){
   vec2 fc=gl_FragCoord.xy; fc.y=res.y-fc.y; fc+=shake; vec2 uv=fc/res;
   vec4 A=samp(iA,dA,uv,camA,parA,wpA,wdA,lkA); vec3 c=shade(A,lkA,1.);
@@ -71,6 +73,6 @@ export function makePaint(canvas) {
     gl.viewport(0, 0, W, H); bind(0, A.img); bind(1, A.depth); bind(2, (B || A).img); bind(3, (B || A).depth);
     gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, ovT); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, over); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     side('A', A); side('B', B || A); gl.uniform2f(u('res'), W, H); gl.uniform1f(u('t'), t); gl.uniform4f(u('tr'), ...(o.tr || [0, 0, 0, 0])); gl.uniform1f(u('inv'), o.inv || 0); gl.uniform1f(u('dark'), o.dark || 0); gl.uniform1f(u('vig'), o.vig ?? .42);
-    gl.uniform2f(u('shake'), ...(o.shake || [0, 0])); gl.uniform3f(u('paperCol'), .95, .925, .87); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.uniform2f(u('shake'), ...(o.shake || [0, 0])); gl.uniform3f(u('paperCol'), .925, .86, .765); gl.drawArrays(gl.TRIANGLES, 0, 3);
   } };
 }

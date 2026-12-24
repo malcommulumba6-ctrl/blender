@@ -13,8 +13,8 @@ export const G = {
   c, W, H, VERM, clamp, lerp, seg, ss, eo, vnoise, mulberry,
   petal(x, y, r, rot, a = 1, fold = 1, col = VERM) {
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(1, fold); c.globalAlpha = a; c.fillStyle = col;
-    const p = new Path2D(); p.moveTo(-r, 0); p.bezierCurveTo(-r * .7, -r * .78, r * .42, -r * .86, r, -r * .24); p.lineTo(r * .76, r * .02); p.lineTo(r * .98, r * .24); p.bezierCurveTo(r * .38, r * .74, -r * .6, r * .6, -r, 0); c.fill(p);
-    if (r > 14) { c.clip(p); const g = c.createLinearGradient(-r, r * .6, r, -r * .5); g.addColorStop(0, 'rgba(60,4,4,.55)'); g.addColorStop(.45, 'rgba(60,4,4,0)'); g.addColorStop(1, 'rgba(255,190,170,.22)'); c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r);
+    const p = new Path2D(); p.moveTo(-r * .98, r * .04); p.bezierCurveTo(-r * .62, -r * .62, r * .30, -r * .98, r * .86, -r * .50); p.bezierCurveTo(r * .97, -r * .34, r * .90, -r * .16, r * .80, -r * .05); p.bezierCurveTo(r * .96, r * .06, r * 1.0, r * .26, r * .84, r * .44); p.bezierCurveTo(r * .28, r * .92, -r * .60, r * .62, -r * .98, r * .04); c.fill(p);
+    if (r > 14) { c.clip(p); const g = c.createLinearGradient(-r * .2, r * .8, r * .2, -r * .8); g.addColorStop(0, 'rgba(48,2,4,.72)'); g.addColorStop(.42, 'rgba(60,4,4,.10)'); g.addColorStop(.75, 'rgba(255,170,140,.10)'); g.addColorStop(1, 'rgba(255,206,180,.42)'); c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r);
       c.strokeStyle = 'rgba(70,6,6,.35)'; c.lineWidth = r * .022; for (const k of [-.3, -.1, .1, .3]) { c.beginPath(); c.moveTo(-r * .85, 0); c.quadraticCurveTo(0, k * r * 1.1, r * .7, k * r * .9); c.stroke(); } }
     c.restore();
   },
@@ -38,7 +38,7 @@ function caption(t) {
 }
 setup(TL, G);
 const state = (s, t) => { const u = clamp((t - s.t0) / (s.t1 - s.t0)), d = SHOTS[s.id], e = d.ease === 'lin' ? u : lerp(u, ss(u), .6), a = d.cam[0], b = d.cam[1], mix = a.map((v, i) => lerp(v, b[i], e)), pa = d.par ?? [[.02, 0, 0], [-.02, 0, .05]];
-  return { ...T[s.img], cam: mix, par: pa[0].map((v, i) => lerp(v, pa[1][i], e)), warp: d.warp, lk: d.lk ?? [.5, 0, 1.06, 0] }; };
+  return { ...T[s.img], cam: mix, par: pa[0].map((v, i) => lerp(v, pa[1][i], e)), warp: d.warp, lk: d.lk ?? [.5, 0, 1.06, 1] }; };
 window.DUR = TL.dur; window.EV = [{ t: 0, type: 'timeline', TL }];
 window.render = t => {
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H);
