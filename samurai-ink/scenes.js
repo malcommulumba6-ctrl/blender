@@ -169,7 +169,7 @@ const HILL = crag([[600, 400, 330], [1120, 200, 260]], 1650, 23, 60);
 export function climb(A, t) {
   const t2 = on2(t), k = ss(seg(t, 14.7, 18.3)), paper = cam(A, lerp(1.75, 1, k), lerp(360, 540, k), lerp(1330, 960, k));
   still(A, 'climb', 1.6, climbBack);
-  for (let i = 0; i < 5; i++) { const bx = 250 + i * 34 + (i % 2) * 14 + (t - 14) * 26, by = 720 + (i * 37) % 60 - (t - 14) * 9, f = Math.sin(t2 * 9 + i) * 5; line(A, [[bx - 13, by - 6 - f], [bx, by], [bx + 14, by - 8 - f]], { w: 3, tone: .7, dry: .2, prof: 'tip', seed: 500 + i }); }
+  for (let i = 0; i < 5; i++) { const bx = 250 + i * 34 + (i % 2) * 14 + (t - 14) * 26, by = 720 + (i * 37) % 60 - (t - 14) * 9, f = Math.sin(t2 * 9 + i) * 5; line(A, [[bx - 13, by - 6 - f], [bx, by], [bx + 14, by - 8 - f]], { w: 3, tone: .7, dry: .2, prof: 'tip', seed: 500 + i, am: ss(seg(t, 16.7, 17.3)) }); }
   const x = 235 + (t2 - 14.3) * 34, p = (t2 - 14.3) * .95;
   samurai(pen(A.ink, x, HILL(x) * .5 + HILL(x + 8) * .25 + HILL(x - 8) * .25 + 8, 1.7, 1, 0, 4), { ...SAM.walk, C: [5, -77], Hd: [9, -87], F: leg(p, [2, -50], 12, 7), K: leg(p + .5, [-2, -50], 12, 7), wind: 1.5 + .4 * Math.sin(t2 * 4) });
   return { bleed: 6, paper };
